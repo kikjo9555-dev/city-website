@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HYDERABAD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            color: #e0e0e0;
+            background: linear-gradient(135deg, #0d0d0d, #1a1a1a);
+            scroll-behavior: smooth;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        nav {
+            position: fixed;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            border-bottom: 1px solid #ff6b6b;
+        }
+        
+        nav h1 {
+            color: #ff6b6b;
+            letter-spacing: 1px;
+        }
+        
+        nav ul {
+            display: flex;
+            gap: 20px;
+        }
+        
+        nav ul li {
+            list-style: none;
+        }
+        
+        nav ul li a {
+            color: #fff;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #ff9f1c;
+        }
+        
+        .h {
+            height: 100vh;
+            background: url('https://images.unsplash.com/photo-1575537302964-96cd47c06b80?auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .h h2 {
+            font-size: 3em;
+            color: #ffe600;
+            text-shadow: 0 0 15px #ffb300, 0 0 30px #ffb300;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        
+        .h p {
+            font-size: 1.3em;
+            color: #ddd;
+            max-width: 600px;
+            text-shadow: 0 0 8px rgba(0, 0, 0, 0.7);
+        }
+        
+        #about {
+            padding: 100px 20px;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #0d0d0d 100%);
+            text-align: center;
+        }
+        
+        #about h2 {
+            font-size: 2.2em;
+            color: #ff9f1c;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px #ff9f1c;
+        }
+        
+        #about p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1em;
+            color: #d3d3d3;
+            line-height: 1.8;
+        }
+        
+        #about img {
+            margin-top: 40px;
+            width: 100%;
+            max-width: 700px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(255, 159, 28, 0.4);
+        }
+        
+        section {
+            padding: 80px 20px;
+        }
+        
+        section h2 {
+            text-align: center;
+            font-size: 2em;
+            color: #ff9f1c;
+            margin-bottom: 40px;
+            text-shadow: 0 0 10px #ff9f1c;
+        }
+        
+        .attractions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: #141414;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #333;
+        }
+        
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.4);
+        }
+        
+        .card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .card .info {
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .card .info h3 {
+            margin-bottom: 10px;
+            color: #ff6b6b;
+        }
+        
+        .card .info p {
+            font-size: 0.95em;
+            line-height: 1.4em;
+            color: #ccc;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+        
+        .gallery img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .gallery img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 159, 28, 0.5);
+        }
+        
+        .caption {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            text-align: center;
+            padding: 8px;
+            color: #ff9f1c;
+            font-weight: 600;
+            font-size: 1em;
+            letter-spacing: 1px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #0a0a0a;
+            color: #ff6b6b;
+            border-top: 1px solid #222;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <h1>HYDERABAD</h1>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#attractions">Attractions</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="h">
+        <h2>WELCOME TO HYDERABAD</h2>
+        <p>Where heritage meets innovation, and every corner tells a story of royal grandeur and modern progress.</p>
+    </section>
+
+    <section id="about">
+        <h2>ABOUT HYDERABAD</h2>
+        <p>
+            Hyderabad, the City of Pearls, is a perfect blend of ancient charm and contemporary style. From the magnificent Charminar and Golconda Fort to bustling tech hubs like HITEC City, Hyderabad offers a journey through time. Relish the world-famous Hyderabadi
+            Biryani, stroll by the serene Hussain Sagar Lake, and explore the vibrant bazaars filled with pearls, perfumes, and culture.
+        </p>
+        <img src="h1.jpg" alt="Hyderabad skyline" />
+    </section>
+
+    <section id="attractions">
+        <h2>TOP ATTRACTIONS</h2>
+        <div class="attractions">
+
+            <a href="https://en.wikipedia.org/wiki/Charminar" target="_self">
+                <div class="card">
+                    <img src="c.jpg" alt="Charminar" />
+                    <div class="info">
+                        <h3>CHARMINAR</h3>
+                        <p>The Charminar stands tall as the symbol of Hyderabad’s heritage and Mughal architecture.</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://en.wikipedia.org/wiki/Golconda_Fort" target="_self">
+                <div class="card">
+                    <img src="g.jpg" alt="Golconda Fort" />
+                    <div class="info">
+                        <h3>GOLCONDA FORT</h3>
+                        <p>A royal fortress that whispers stories of glory, mystery, and legendary diamonds.</p>
+                    </div>
+                </div>
+            </a>
+
+
+            <a href="https://en.wikipedia.org/wiki/Birla_Mandir,_Hyderabad" target="_self">
+                <div class="card">
+                    <img src="b.jpg" alt="Birla Mandir" />
+                    <div class="info">
+                        <h3>BIRLA MANDIR</h3>
+                        <p>Perched atop a hill, Birla Mandir glows at night, symbolizing peace and divine beauty.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2>GALLERY</h2>
+        <div class="gallery">
+            <a href="https://en.wikipedia.org/wiki/Hussain_Sagar" target="_self">
+                <div class="gallery-item">
+                    <img src="h.jpg" alt="Hussain Sagar" />
+                    <div class="caption">HUSSAIN SAGAR</div>
+                </div>
+            </a>
+            <a href="https://en.wikipedia.org/wiki/Chowmahalla_Palace" target="_self">
+                <div class="gallery-item">
+                    <img src="c1.jpg" alt="Chowmahalla Palace" />
+                    <div class="caption">CHOWMAHALLA PALACE</div>
+                </div>
+            </a>
+            <a href="https://en.wikipedia.org/wiki/Uppal_Kalan" target="_self">
+                <div class="gallery-item">
+                    <img src="u.jpg_large" alt="Uppal Skywalk" />
+                    <div class="caption">UPPAL SKYWALK</div>
+                </div>
+            </a>
+            <a href="https://en.wikipedia.org/wiki/Khairatabad" target="_self">
+                <div class="gallery-item">
+                    <img src="k.jpg" alt="Khairatabad" />
+                    <div class="caption">KHAIRATABAD</div>
+                </div>
+            </a>
+            <a href="https://en.wikipedia.org/wiki/Salar_Jung_Museum" target="_self">
+                <div class="gallery-item">
+                    <img src="s.jpg" alt="Salar Jung Museum" />
+                    <div class="caption">SALAR JUNG MUSEUM</div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>CONTACT</h2>
+        <p style="text-align: center; max-width: 500px; margin: 0 auto;">
+            For more info on Hyderabad, reach us at <b>info@explorehyderabad.com</b>
+        </p>
+    </section>
+
+    <footer>
+        © 22-10-2025 Explore Hyderabad 🌃
+    </footer>
+</body>
+
+</html>
